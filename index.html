@@ -165,9 +165,9 @@
         /* Real world: prompt -> deployed-controller sim -> printed part row */
         .rw-pipe { margin-bottom: 24px; }
         .rw-pipe.big { grid-template-columns: 1fr 1fr; }
-        .rw-pipe.big > .sim { grid-column: 1 / -1; grid-row: 1; }
+        .rw-pipe.big > .sim { grid-column: 1 / -1; grid-row: 2; }
         .rw-pipe.big > .sim .vid-wrap { aspect-ratio: 32 / 9; }
-        @media (max-width: 620px) { .rw-pipe.big { grid-template-columns: 1fr; } }
+        @media (max-width: 620px) { .rw-pipe.big { grid-template-columns: 1fr; } .rw-pipe.big > .sim { grid-row: auto; } }
         .rw-env { max-width: 360px; margin: 0 auto 20px; }
         .rw-pipe .demo-card .pipe-prompt { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 20px 28px;
             background: #141216; font-family: 'Noto Serif', Georgia, serif; font-style: italic; font-size: 1.15rem; line-height: 1.5; color: var(--heading); text-align: center; }
@@ -385,24 +385,15 @@
         <p class="method-text" style="max-width:900px"><strong>Stock left, L2D design right.</strong></p>
 
         <h3 class="sub">Scoop: Stock Yam Gripper Vs. Printed Scoop</h3>
-        <div class="demo-grid rw-grid rw-pipe">
+        <div class="demo-grid rw-grid rw-pipe big">
             <div class="demo-card design">
                 <div class="pipe-prompt"><span><span class="q">&ldquo;</span>Scoop the balls out of the blue bin and tip them into the green bin, as many as you can as fast as you can.<span class="q">&rdquo;</span></span></div>
-                <div class="card-body">
-                    <div class="step">1 &middot; Prompt</div>
-                </div>
             </div>
-            <div class="demo-card design">
+            <div class="demo-card design sim">
                 <div class="vid-wrap"><video src="videos/real/yam_sim_vs.mp4?v=20261118a" autoplay loop muted playsinline preload="metadata"></video></div>
-                <div class="card-body">
-                    <div class="step">2 &middot; DIAL-MPC in sim</div>
-                </div>
             </div>
             <div class="demo-card design">
                 <img src="figures/real/scoop_print.jpg?v=3" alt="Blender render of the printed scoop and jaw mount bolted to the stock YAM gripper, side view" loading="lazy">
-                <div class="card-body">
-                    <div class="step">3 &middot; Printed part</div>
-                </div>
             </div>
         </div>
         <div class="demo-grid two rw-grid">

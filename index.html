@@ -64,6 +64,9 @@
         .link-pill:hover { background: #1e1e24; border-color: var(--muted); transform: translateY(-1px); }
         .link-pill.primary { background: #1b2b52; border-color: #2e4a8a; color: var(--accent2); }
         .link-pill.primary:hover { background: #22366a; }
+        .link-pill.soon { cursor: default; opacity: 0.8; }
+        .link-pill.soon:hover { background: var(--surface); border-color: var(--border); transform: none; }
+        .link-pill .soon-tag { color: var(--secondary); font-weight: 400; margin-left: 4px; }
 
         .hero-wrap { max-width: 1000px; margin: 40px auto 0; padding: 0 24px; }
         .hero-wrap img { width: 100%; border-radius: 6px; border: 1px solid var(--border); display: block; }
@@ -164,10 +167,23 @@
         .rw-grid .demo-card .toggle { margin-top: 12px; }
         /* Real world: prompt -> deployed-controller sim -> printed part row */
         .rw-pipe { margin-bottom: 24px; }
-        .rw-pipe.big { grid-template-columns: 1fr 1fr; }
+        .rw-pipe.big { grid-template-columns: 1fr auto 1fr; align-items: center; }
         .rw-pipe.big > .sim { grid-column: 1 / -1; grid-row: 2; }
         .rw-pipe.big > .sim .vid-wrap { aspect-ratio: 32 / 9; }
-        @media (max-width: 620px) { .rw-pipe.big { grid-template-columns: 1fr; } .rw-pipe.big > .sim { grid-row: auto; } }
+        @media (max-width: 620px) { .rw-pipe.big { grid-template-columns: 1fr; } .rw-pipe.big > .sim { grid-row: auto; } .rw-pipe .pipe-arrow .arr { transform: rotate(90deg); } }
+        .rw-banner { background: var(--design); color: #fff; font-weight: 700; font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+            padding: 6px 18px; border-radius: 8px; margin-bottom: 28px; text-align: left; display: block; width: fit-content; }
+        h3.sub.rw-task { font-size: 1.35rem; margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--border); }
+        h3.sub.ruled { margin-top: 52px; margin-bottom: 24px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        h3.sub.rw-task.first { margin-top: 0; padding-top: 0; border-top: 0; }
+        .rw-pipe .pipe-arrow { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 4px; }
+        .rw-pipe .pipe-arrow .arr { font-size: 3.4rem; line-height: 1; color: var(--design); }
+        .rw-pipe .pipe-arrow .lab { font-family: 'Inter', 'Noto Sans', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; color: var(--design-2); font-size: 1rem; }
+        .rw-pipe .demo-card .pane-label { padding: 10px 16px 12px; }
+        .rw-pipe .demo-card .pane-label .step { margin-bottom: 0; }
+        .rw-deploy { font-family: 'Inter', 'Noto Sans', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--design-2); letter-spacing: 0.12em;
+            text-transform: uppercase; display: flex; align-items: center; gap: 14px; margin: 8px 0 18px; }
+        .rw-deploy::before, .rw-deploy::after { content: ""; flex: 1; height: 1px; background: #3a2e28; }
         .rw-env { max-width: 360px; margin: 0 auto 20px; }
         .rw-pipe .demo-card .pipe-prompt { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 20px 28px;
             background: #141216; font-family: 'Noto Serif', Georgia, serif; font-style: italic; font-size: 1.15rem; line-height: 1.5; color: var(--heading); text-align: center; }
@@ -194,12 +210,13 @@
         <a href="#videos" class="link-pill primary">🎬 Task Videos</a>
         <a href="#real-world" class="link-pill">🤖 Real World</a>
         <a href="#transfer" class="link-pill">🔁 Transfer</a>
+        <span class="link-pill soon" aria-disabled="true">💻 Code Release <span class="soon-tag">(Coming Soon)</span></span>
     </div>
 </header>
 
 <div class="hero-wrap">
     <img src="figures/teaser_v76.jpg?v=20261201" alt="Prompt, generation and deployment for four robots: a UR5e throwing a ball, a Go2 jumping a hurdle, a G1 humanoid shooting free throws and a Franka gripper moving a can between bins." loading="eager">
-    <div class="hero-caption">From a sentence and a stock robot to a co-designed body, a motion that performs the task, and manufacturable parts.</div>
+    <div class="hero-caption">Prompt + stock robot &rarr; co-designed body, controller, and printable parts.</div>
 </div>
 
 <!-- Abstract -->
@@ -216,9 +233,8 @@
 <section id="videos">
     <div class="page-wide">
         <h2>Co-Designed Robots In Action</h2>
-        <p class="method-text">L2D tasks showing stock robot v. found design performance. <span style="color:#e8762b;font-weight:600">Orange</span> marks design changed parts.</p>
+        <p class="method-text"><span style="color:#e8762b;font-weight:600">Orange</span> marks parts L2D changed.</p>
 
-        <h3 class="sub">Tasks</h3>
         <div class="demo-grid main">
             <div class="demo-card">
                 <div class="vid-wrap"><video data-a="videos/hurdle_run2.mp4?v=20261105h" data-b="videos/hurdle_run2_vs.mp4?v=20261113s" src="videos/hurdle_run2.mp4?v=20261105h" autoplay loop muted playsinline preload="metadata"></video></div>
@@ -245,7 +261,7 @@
                 </div>
             </div>
             <div class="demo-card">
-                <div class="vid-wrap"><video data-a="videos/binpick.mp4?v=20261003d" data-b="videos/binpick_vs.mp4?v=20261113s" src="videos/binpick.mp4?v=20261003d" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap"><video data-a="videos/binpick.mp4?v=20261003d" data-b="videos/binpick_vs.mp4?v=20261202b" src="videos/binpick.mp4?v=20261003d" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
                     <div class="card-head"><h3>Bin Pick</h3><div class="robot">FRANKA FR3 + GENERATED GRIPPER</div></div>
                     <div class="prompt">Prompt: &ldquo;Pick the can up out of the bin &hellip; put it down inside the green bin.&rdquo;</div>
@@ -358,17 +374,16 @@
                 </div>
             </div>
         </div>
-        <p class="credit footnote"><sup>*</sup> Robot and arena from <a href="https://dexjoco.github.io/" target="_blank" rel="noopener">DexJoCo</a> (MIT). Hammer: DexJoCo&rsquo;s hammer&ndash;nail task with a contact-culling fix and a jaw force cap. USB insertion: follows DexJoCo2&rsquo;s description, built here in MuJoCo. <sup>&dagger;</sup> Task and ALOHA scene from <a href="https://github.com/google-deepmind/mujoco_mpc" target="_blank" rel="noopener">MuJoCo MPC</a> (Apache 2.0); both arms share one design.</p>
+        <p class="credit footnote"><sup>*</sup> Robot and arena from <a href="https://dexjoco.github.io/" target="_blank" rel="noopener">DexJoCo</a> (MIT). <sup>&dagger;</sup> Task and ALOHA scene from <a href="https://github.com/google-deepmind/mujoco_mpc" target="_blank" rel="noopener">MuJoCo MPC</a> (Apache 2.0).</p>
 
-        <h3 class="sub">Hurdle Under Real Motor Limits</h3>
-        <p class="sub-note">Go2 on a 0.35&thinsp;m tall hurdle with its real motor gains and limits (k<sub>p</sub>&nbsp;25, k<sub>d</sub>&nbsp;0.5, 45&thinsp;N&thinsp;m torque limit on every joint); left, the stock Go2; right, L2D's printed clamp feet (half speed).</p>
+        <h3 class="sub ruled">Hurdle With Real Motor Limits and FEA</h3>
         <div class="demo-grid">
             <div class="demo-card" style="grid-column: 1 / -1;">
                 <div class="vid-wrap"><video src="videos/hurdle_feet35_sbs.mp4?v=20261102c" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Hurdle: Stock Go2 Vs. Printed Clamp Feet</h3><div class="robot">UNITREE GO2 &middot; REAL MOTOR LIMITS &middot; SIDE BY SIDE</div></div>
+                    <div class="card-head"><h3>Stock Go2 Vs. FEA Co-Design</h3><div class="robot">UNITREE GO2 &middot; REAL MOTOR LIMITS</div></div>
                     <div class="prompt">Prompt: &ldquo;Hurdle over the 0.35&thinsp;m wall in front of you: get over it and past it, using additive parts only.&rdquo;</div>
-                    <div class="prompt" style="font-style: normal;">Fabrication: the printed feet were lightened with FEA (stress-based topology optimization), the fabrication step of the L2D pipeline.</div>
+                    <div class="prompt" style="font-style: normal;">Printed feet lightened with FEA topology optimization.</div>
                 </div>
             </div>
         </div>
@@ -381,108 +396,114 @@
 <!-- Real World -->
 <section id="real-world">
     <div class="page-wide">
-        <h2>Real World Results</h2>
-        <p class="method-text" style="max-width:900px"><strong>Stock left, L2D design right.</strong></p>
+        <h2 class="rw-banner">Real World Results</h2>
 
-        <h3 class="sub">Scoop: Stock Yam Gripper Vs. Printed Scoop</h3>
+        <h3 class="sub rw-task first">Micro Pick and Place</h3>
         <div class="demo-grid rw-grid rw-pipe big">
             <div class="demo-card design">
-                <div class="pipe-prompt"><span><span class="q">&ldquo;</span>Scoop the balls out of the blue bin and tip them into the green bin, as many as you can as fast as you can.<span class="q">&rdquo;</span></span></div>
+                <div class="pipe-prompt"><span><span class="q">&ldquo;</span>Scoop the small candies out of the first bin and move them into the second, as many as possible.<span class="q">&rdquo;</span></span></div>
+                <div class="pane-label"><div class="step">Prompt</div></div>
             </div>
-            <div class="demo-card design sim">
-                <div class="vid-wrap"><video src="videos/real/yam_sim_vs.mp4?v=20261118a" autoplay loop muted playsinline preload="metadata"></video></div>
-            </div>
+            <div class="pipe-arrow" aria-hidden="true"><span class="arr">&rarr;</span><span class="lab">L2D</span></div>
             <div class="demo-card design">
                 <img src="figures/real/scoop_print.jpg?v=3" alt="Blender render of the printed scoop and jaw mount bolted to the stock YAM gripper, side view" loading="lazy">
+                <div class="pane-label"><div class="step">L2D Co-Design</div></div>
+            </div>
+            <div class="demo-card design sim">
+                <div class="vid-wrap"><video src="videos/real/yam_sim_vs.mp4?v=20261202m" autoplay loop muted playsinline preload="metadata"></video></div>
             </div>
         </div>
+        <div class="rw-deploy">Real World Deployment</div>
         <div class="demo-grid two rw-grid">
             <div class="demo-card">
                 <div class="vid-wrap"><video src="videos/real/yam_stock_1.mp4?v=20261117s" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Scoop &middot; Stock <span class="trial">trial 1</span></h3></div>
+                    <div class="card-head"><h3>Stock <span class="trial">trial 1</span></h3></div>
                 </div>
             </div>
             <div class="demo-card design">
                 <div class="vid-wrap"><video src="videos/real/yam_scoop_1.mp4?v=20261117s" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Scoop &middot; L2D Design <span class="trial">trial 1</span></h3></div>
+                    <div class="card-head"><h3>L2D Design <span class="trial">trial 1</span></h3></div>
                 </div>
             </div>
             <div class="demo-card">
                 <div class="vid-wrap"><video src="videos/real/yam_stock_2.mp4?v=20261117s" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Scoop &middot; Stock <span class="trial">trial 2</span></h3></div>
+                    <div class="card-head"><h3>Stock <span class="trial">trial 2</span></h3></div>
                 </div>
             </div>
             <div class="demo-card design">
                 <div class="vid-wrap"><video src="videos/real/yam_scoop_2.mp4?v=20261117s" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Scoop &middot; L2D Design <span class="trial">trial 2</span></h3></div>
+                    <div class="card-head"><h3>L2D Design <span class="trial">trial 2</span></h3></div>
                 </div>
             </div>
             <div class="demo-card">
                 <div class="vid-wrap"><video src="videos/real/yam_stock_3.mp4?v=20261117s" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Scoop &middot; Stock <span class="trial">trial 3</span></h3></div>
+                    <div class="card-head"><h3>Stock <span class="trial">trial 3</span></h3></div>
                 </div>
             </div>
             <div class="demo-card design">
                 <div class="vid-wrap"><video src="videos/real/yam_scoop_3.mp4?v=20261117s" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Scoop &middot; L2D Design <span class="trial">trial 3</span></h3></div>
+                    <div class="card-head"><h3>L2D Design <span class="trial">trial 3</span></h3></div>
                 </div>
             </div>
         </div>
 
-        <h3 class="sub">Soccer: Stock Go2 Vs. Printed Kicking Boot</h3>
+        <h3 class="sub rw-task">&#9917; Soccer</h3>
         <div class="demo-grid rw-grid rw-pipe big">
             <div class="demo-card design">
                 <div class="pipe-prompt"><span><span class="q">&ldquo;</span>Kick the ball as high and as far as possible in the air from a standing kick.<span class="q">&rdquo;</span></span></div>
+                <div class="pane-label"><div class="step">Prompt</div></div>
+            </div>
+            <div class="pipe-arrow" aria-hidden="true"><span class="arr">&rarr;</span><span class="lab">L2D</span></div>
+            <div class="demo-card design">
+                <img src="figures/real/boot_print.jpg?v=4" alt="Blender render of the printed prosthetic blade boot (orange) and its green back piece" loading="lazy">
+                <div class="pane-label"><div class="step">L2D Co-Design</div></div>
             </div>
             <div class="demo-card design sim">
                 <div class="vid-wrap"><video src="videos/real/go2_sim_vs.mp4?v=20261117s" autoplay loop muted playsinline preload="metadata"></video></div>
             </div>
-            <div class="demo-card design">
-                <img src="figures/real/boot_print.jpg?v=4" alt="Blender render of the printed prosthetic blade boot (orange) and its green back piece" loading="lazy">
-            </div>
         </div>
-        <div class="toggle rw-env"><button class="active" data-v="b">Outside</button><button data-v="a">Inside</button></div>
+        <div class="rw-deploy">Real World Deployment</div>
         <div class="demo-grid two rw-grid">
             <div class="demo-card">
-                <div class="vid-wrap"><video data-a="videos/real/go2_stock_1_raw.mp4?v=20261118c" data-b="videos/real/go2_stock_1_out.mp4?v=20261201c" src="videos/real/go2_stock_1_out.mp4?v=20261201c" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap"><video src="videos/real/go2_stock_1_out.mp4?v=20261201c" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Soccer &middot; Stock <span class="trial">trial 1</span></h3></div>
+                    <div class="card-head"><h3>Stock <span class="trial">trial 1</span></h3></div>
                 </div>
             </div>
             <div class="demo-card design">
-                <div class="vid-wrap"><video data-a="videos/real/go2_boot_1_raw.mp4?v=20261117u" data-b="videos/real/go2_boot_1_out.mp4?v=20261201o" src="videos/real/go2_boot_1_out.mp4?v=20261201o" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap"><video src="videos/real/go2_boot_1_out.mp4?v=20261201o" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Soccer &middot; L2D Design <span class="trial">trial 1</span></h3></div>
+                    <div class="card-head"><h3>L2D Design <span class="trial">trial 1</span></h3></div>
                 </div>
             </div>
             <div class="demo-card">
-                <div class="vid-wrap"><video data-a="videos/real/go2_stock_2_raw.mp4?v=20261118c" data-b="videos/real/go2_stock_2_out.mp4?v=20261201o" src="videos/real/go2_stock_2_out.mp4?v=20261201o" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap"><video src="videos/real/go2_stock_2_out.mp4?v=20261201o" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Soccer &middot; Stock <span class="trial">trial 2</span></h3></div>
+                    <div class="card-head"><h3>Stock <span class="trial">trial 2</span></h3></div>
                 </div>
             </div>
             <div class="demo-card design">
-                <div class="vid-wrap"><video data-a="videos/real/go2_boot_2_raw.mp4?v=20261117u" data-b="videos/real/go2_boot_2_out.mp4?v=20261201o" src="videos/real/go2_boot_2_out.mp4?v=20261201o" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap"><video src="videos/real/go2_boot_2_out.mp4?v=20261201o" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Soccer &middot; L2D Design <span class="trial">trial 2</span></h3></div>
+                    <div class="card-head"><h3>L2D Design <span class="trial">trial 2</span></h3></div>
                 </div>
             </div>
             <div class="demo-card">
-                <div class="vid-wrap"><video data-a="videos/real/go2_stock_3_raw.mp4?v=20261118b" data-b="videos/real/go2_stock_3_out.mp4?v=20261201o" src="videos/real/go2_stock_3_out.mp4?v=20261201o" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap"><video src="videos/real/go2_stock_3_out.mp4?v=20261201o" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Soccer &middot; Stock <span class="trial">trial 3</span></h3></div>
+                    <div class="card-head"><h3>Stock <span class="trial">trial 3</span></h3></div>
                 </div>
             </div>
             <div class="demo-card design">
-                <div class="vid-wrap"><video data-a="videos/real/go2_boot_3_raw.mp4?v=20261117u" data-b="videos/real/go2_boot_3_out.mp4?v=20261201o" src="videos/real/go2_boot_3_out.mp4?v=20261201o" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap"><video src="videos/real/go2_boot_3_out.mp4?v=20261201o" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
-                    <div class="card-head"><h3>Soccer &middot; L2D Design <span class="trial">trial 3</span></h3></div>
+                    <div class="card-head"><h3>L2D Design <span class="trial">trial 3</span></h3></div>
                 </div>
             </div>
         </div>
@@ -492,8 +513,8 @@
 <!-- Transfer -->
 <section id="transfer">
     <div class="page-wide">
-        <h2>Transfer Between Tasks</h2>
-        <p class="method-text" style="max-width:900px">Designs found on one task seed the initial search for a related task.</p>
+        <h2 class="rw-banner">Transfer Between Tasks</h2>
+        <p class="method-text" style="max-width:900px">Designs from one task seed the search on a related task.</p>
         <div class="demo-grid two">
             <div class="demo-card">
                 <div class="vid-wrap"><video data-a="videos/longjump_lib_long.mp4?v=20261029L" data-b="videos/longjump_lib_long_vs.mp4?v=20261113s" src="videos/longjump_lib_long.mp4?v=20261029L" autoplay loop muted playsinline preload="metadata"></video></div>

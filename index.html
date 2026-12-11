@@ -3,228 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Language to Design (L2D): Towards Self Evolving Robots</title>
+    <title>Language to Co-Design (L2D): Towards Self Evolving Robots</title>
+    <meta name="description" content="L2D (Language to Co-Design) is a training-free robot co-design framework that turns a natural-language prompt and a stock robot into an optimized body, controller, and 3D-printable parts, demonstrated on arms, grippers, hands, quadrupeds, and humanoids.">
+    <meta name="keywords" content="L2D, Language to Co-Design, Language to Design, robot co-design, codesign, co-design, robot design, morphology optimization, design and control co-optimization, computational design, embodied AI, large language models, LLM for robotics, robotics, robot learning, legged robots, quadruped, humanoid, robot arm, gripper, 3D printing, fabrication, sim-to-real, Unitree Go2">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="L2D: Language to Co-Design">
+    <meta property="og:title" content="Language to Co-Design (L2D): Towards Self Evolving Robots">
+    <meta property="og:description" content="L2D (Language to Co-Design) is a training-free robot co-design framework that turns a natural-language prompt and a stock robot into an optimized body, controller, and 3D-printable parts, demonstrated on arms, grippers, hands, quadrupeds, and humanoids.">
+    <meta property="og:image" content="figures/teaser_v76.jpg">
+    <meta property="og:image:width" content="2400">
+    <meta property="og:image:height" content="1328">
+    <meta property="og:image:alt" content="L2D co-designs robots from a prompt: a UR5e, a Go2 quadruped, a G1 humanoid and a Franka gripper.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Language to Co-Design (L2D): Towards Self Evolving Robots">
+    <meta name="twitter:description" content="L2D (Language to Co-Design) is a training-free robot co-design framework that turns a natural-language prompt and a stock robot into an optimized body, controller, and 3D-printable parts, demonstrated on arms, grippers, hands, quadrupeds, and humanoids.">
+    <meta name="twitter:image" content="figures/teaser_v76.jpg">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,600|Noto+Sans:400,500,600|Noto+Serif:400,400i&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --bg:       #0d0d0f;
-            --surface:  #141416;
-            --border:   #242428;
-            --muted:    #55555e;
-            --secondary:#9898a8;
-            --body:     #c8c8d8;
-            --heading:  #f0f0f4;
-            --accent:   #7b9de8;
-            --accent2:  #a8c4ff;
-            --ok:       #6fcf8e;
-            --warn:     #e8c25b;
-            --design:   #f0823a;
-            --design-2: #ffb07a;
+            --bg:       #ffffff;
+            --band:     #f5f5f5;
+            --surface:  #ffffff;
+            --border:   #e4e4e4;
+            --muted:    #9a9a9a;
+            --secondary:#6b6b6b;
+            --body:     #4a4a4a;
+            --heading:  #262626;
+            --link:     #2f7fd8;
+            --design:   #e8762b;
+            --design-2: #c95f17;
+            --sans:     'Google Sans', 'Inter', 'Noto Sans', system-ui, sans-serif;
+            --serif:    'Noto Serif', Georgia, serif;
         }
 
         html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans', system-ui, sans-serif; background: var(--bg); color: var(--body); line-height: 1.7; font-size: 16px; }
+        a { color: var(--link); }
 
-        body {
-            font-family: 'Noto Sans', system-ui, sans-serif;
-            background: var(--bg);
-            color: var(--body);
-            line-height: 1.7;
-            font-size: 16px;
-        }
-
-        .page { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+        .page { max-width: 860px; margin: 0 auto; padding: 0 24px; }
         .page-wide { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-        header { padding: 64px 24px 40px; text-align: center; max-width: 900px; margin: 0 auto; }
+        /* ---------- Hero: full-height looping mosaic of L2D designs ---------- */
+        .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: #111; color: #fff; }
+        .hero-video { position: absolute; inset: 0; }
+        .hero-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,12,0.62) 0%, rgba(10,10,12,0.52) 45%, rgba(10,10,12,0.72) 100%); }
+        .hero-nav, .hero-body, .hero-foot { position: relative; z-index: 2; }
+        .hero-nav { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding: 18px 32px; font-family: var(--sans); font-size: 1.02rem; }
+        .hero-nav a, .hero-nav span { color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 6px; display: inline-flex; align-items: center; gap: 8px; opacity: 0.92; transition: background 0.2s, opacity 0.2s; }
+        .hero-nav a:hover { background: rgba(255,255,255,0.12); opacity: 1; }
+        .hero-nav .nav-code { background: #fff; color: #262626; opacity: 1; font-weight: 500; }
+        .hero-nav .nav-code small { color: #777; font-size: 0.78em; }
+        .hero-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 24px 80px; }
+        .hero h1 { font-family: var(--sans); font-weight: 600; font-size: clamp(2.6rem, 6.2vw, 5.4rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 14px; text-shadow: 0 2px 24px rgba(0,0,0,0.35); }
+        .hero h1 .abbr { font-weight: 400; opacity: 0.85; }
+        .hero .subtitle { font-family: var(--sans); font-weight: 400; font-size: clamp(1.25rem, 2.6vw, 2rem); opacity: 0.95; margin-bottom: 30px; }
+        .hero .authors { font-family: var(--sans); font-size: clamp(1rem, 1.6vw, 1.25rem); margin-bottom: 4px; }
+        .hero .authors a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.5); }
+        .hero .affil { font-family: var(--sans); font-size: clamp(0.95rem, 1.4vw, 1.1rem); font-style: italic; opacity: 0.8; margin-bottom: 30px; }
+        .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px; font-family: var(--sans); font-size: 0.98rem; font-weight: 500;
+               text-decoration: none; background: #fff; color: #262626; transition: transform 0.15s, box-shadow 0.2s; }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+        .btn.ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+        .btn.soon { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.75); border: 1px dashed rgba(255,255,255,0.4); cursor: default; }
+        .btn.soon:hover { transform: none; box-shadow: none; }
+        .hero-foot { text-align: center; padding-bottom: 26px; }
+        .hero-foot a { color: rgba(255,255,255,0.8); font-size: 1.4rem; text-decoration: none; animation: bob 2.2s ease-in-out infinite; display: inline-block; }
+        @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+        @media (max-width: 700px) { .hero-nav { display: none; } }
 
-        .venue-tag {
-            display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
-            text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent);
-            border-radius: 3px; padding: 3px 10px; margin-bottom: 20px;
-        }
-
-        h1 {
-            font-family: 'Noto Serif', Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.8rem);
-            font-weight: 400; color: var(--heading); line-height: 1.25; margin-bottom: 24px; letter-spacing: -0.01em;
-        }
-
-        .authors-inline { font-size: 1rem; color: var(--body); margin-bottom: 28px; font-style: italic; }
-
-        .link-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 8px; }
-        .link-pill {
-            display: inline-flex; align-items: center; gap: 6px; padding: 7px 18px; border-radius: 4px;
-            font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: background 0.2s, transform 0.15s;
-            border: 1px solid var(--border); color: var(--body); background: var(--surface);
-        }
-        .link-pill:hover { background: #1e1e24; border-color: var(--muted); transform: translateY(-1px); }
-        .link-pill.primary { background: #1b2b52; border-color: #2e4a8a; color: var(--accent2); }
-        .link-pill.primary:hover { background: #22366a; }
-        .link-pill.soon { cursor: default; opacity: 0.8; }
-        .link-pill.soon:hover { background: var(--surface); border-color: var(--border); transform: none; }
-        .link-pill .soon-tag { color: var(--secondary); font-weight: 400; margin-left: 4px; }
-
-        .hero-wrap { max-width: 1000px; margin: 40px auto 0; padding: 0 24px; }
-        .hero-wrap img { width: 100%; border-radius: 6px; border: 1px solid var(--border); display: block; }
-        .hero-caption { text-align: center; font-size: 0.85rem; color: var(--secondary); margin-top: 10px; font-style: italic; }
-
-        section { padding: 60px 0; border-top: 1px solid var(--border); }
-
-        h2 {
-            font-family: 'Noto Serif', Georgia, serif; font-size: clamp(1.3rem, 2.5vw, 1.75rem);
-            font-weight: 400; color: var(--heading); margin-bottom: 24px; letter-spacing: -0.01em;
-        }
-        h3.sub {
-            font-family: 'Noto Serif', Georgia, serif; font-size: 1.2rem; font-weight: 400;
-            color: var(--heading); margin: 40px 0 8px;
-        }
+        /* ---------- Sections ---------- */
+        section { padding: 72px 0; }
+        section.band { background: var(--band); }
+        h2 { font-family: var(--sans); font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 500; color: var(--heading);
+             text-align: center; margin-bottom: 28px; letter-spacing: -0.01em; }
+        h2 + .lede { text-align: center; margin-top: -14px; }
+        .lede { font-size: 1rem; color: var(--secondary); margin-bottom: 30px; }
+        h3.sub { font-family: var(--sans); font-size: 1.35rem; font-weight: 500; color: var(--heading); margin: 56px 0 18px; }
         h3.sub:first-of-type { margin-top: 0; }
-        .sub-note { font-size: 0.9rem; color: var(--secondary); margin-bottom: 20px; }
 
-        .abstract-text { font-family: 'Noto Serif', Georgia, serif; font-size: 1.05rem; line-height: 1.9; color: var(--body); }
+        .teaser { padding: 56px 0 24px; }
+        .teaser img { width: 100%; display: block; border-radius: 10px; }
+        .teaser .cap { text-align: center; font-size: 1rem; color: var(--secondary); margin-top: 14px; }
+        .teaser .cap b { color: var(--heading); font-weight: 600; }
+
+        .abstract-text { font-size: 1.04rem; line-height: 1.85; color: var(--body); text-align: justify; hyphens: auto; }
 
         .method-text { font-size: 0.975rem; line-height: 1.8; color: var(--body); margin-bottom: 20px; }
         .method-text strong { color: var(--heading); font-weight: 600; }
-        .method-list { margin: 0 0 20px 1.2em; font-size: 0.975rem; line-height: 1.8; }
-        .method-list li { margin-bottom: 6px; }
-        .method-list strong { color: var(--heading); font-weight: 600; }
+        .fig { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #fff; margin: 8px 0; }
+        .fig-caption { font-size: 0.9rem; color: var(--secondary); margin-bottom: 28px; text-align: center; }
 
-        /* Figures sit on white paper, so give them a light frame */
-        .fig { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--border); background: #fff; margin: 8px 0 8px; }
-        .fig-narrow { max-width: 560px; margin-left: auto; margin-right: auto; }
-        .fig-caption { font-size: 0.85rem; color: var(--secondary); font-style: italic; margin-bottom: 28px; text-align: center; }
-
-        /* Demo grid */
-        .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        /* ---------- Video cards ---------- */
+        .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
         .demo-grid.two { grid-template-columns: repeat(2, 1fr); }
-        .demo-grid.main { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-        .demo-grid.main > .demo-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); }
-        .demo-grid.main .demo-card p { font-size: 0.86rem; }
+        .demo-grid.main { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+        .demo-grid.main > .demo-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 13px); }
         @media (max-width: 900px) { .demo-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 620px) { .demo-grid, .demo-grid.two, .demo-grid.main { grid-template-columns: 1fr; } .demo-grid.main > .demo-card:last-child:nth-child(odd) { width: auto; } }
 
-        .demo-card {
-            position: relative; background: linear-gradient(180deg, #19171a 0%, var(--surface) 60%);
-            border: 1px solid #3a2e28; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
-            box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 6px 22px rgba(0,0,0,0.35);
-            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-        }
-        .demo-card::before {                     /* thin design-orange accent along the top edge */
-            content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2;
-            background: linear-gradient(90deg, var(--design) 0%, var(--design-2) 50%, var(--design) 100%);
-        }
-        .demo-card:hover { border-color: #6b4a36; box-shadow: 0 0 0 1px rgba(240,130,58,0.25), 0 10px 30px rgba(0,0,0,0.45); transform: translateY(-2px); }
-        .demo-card .vid-wrap { background: #000; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; }
+        .demo-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+                     display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.05);
+                     transition: box-shadow 0.2s, transform 0.2s; }
+        .demo-card:hover { box-shadow: 0 2px 4px rgba(0,0,0,0.05), 0 12px 28px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .demo-card .vid-wrap { background: #e9e4df; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; }
         .demo-card video { width: 100%; height: 100%; object-fit: contain; display: block; }
         .demo-card .card-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
-        .demo-card h3 { font-family: 'Inter', 'Noto Sans', sans-serif; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em;
-                        color: var(--heading); margin-bottom: 4px; line-height: 1.35; }
-        .demo-card .robot { font-family: 'Inter', 'Noto Sans', sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--design-2);
-                            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
-        .demo-card .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
-        .demo-card .card-head h3 { margin-bottom: 0; }
-        .demo-card .card-head .robot { margin-bottom: 0; text-align: right; flex-shrink: 1; }
-        .demo-card .tldr { font-family: 'Inter', 'Noto Sans', sans-serif; font-size: 0.78rem; color: var(--body); margin-bottom: 8px; line-height: 1.5; }
-        .demo-card .tldr b { color: var(--design-2); font-weight: 600; }
-        .demo-card .prompt { font-family: 'Noto Serif', Georgia, serif; font-style: italic; font-size: 0.82rem; color: var(--body); margin-bottom: 8px; }
-        .demo-card p { font-size: 0.8rem; color: var(--secondary); line-height: 1.55; margin-bottom: 16px; }
-        .badge { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-                 border-radius: 3px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; }
-        .badge.ok { color: var(--ok); border: 1px solid var(--ok); }
-        .badge.partial { color: var(--warn); border: 1px solid var(--warn); }
+        .demo-card h3 { font-family: var(--sans); font-size: 1.18rem; font-weight: 500; color: var(--heading); line-height: 1.35; }
+        .demo-card .robot { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+        .demo-card .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+        .demo-card .card-head .robot { text-align: right; flex-shrink: 1; }
+        .demo-card .prompt { font-family: var(--serif); font-style: italic; font-size: 0.86rem; color: var(--secondary); margin-bottom: 14px; line-height: 1.55; }
+        .demo-card p { font-size: 0.85rem; color: var(--secondary); line-height: 1.55; margin-bottom: 16px; }
+        .demo-card h3 .star { color: var(--muted); font-size: 0.7em; margin-left: 2px; }
 
-        .credit { font-size: 0.74rem; color: var(--secondary); opacity: 0.8; margin: -8px 0 14px; }
-        .credit.footnote { margin: 14px 0 0; }
-        .demo-card h3 .star { color: var(--design-2); font-size: 0.8em; margin-left: 2px; }
+        .credit { font-size: 0.8rem; color: var(--muted); }
+        .credit.footnote { margin: 18px 0 0; text-align: center; }
         .credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-        .toggle {
-            display: grid; grid-template-columns: 1fr 1fr; margin-top: auto;
-            border: 1px solid #5a463a; border-radius: 3px; overflow: hidden;
-        }
-        .toggle button {
-            font-family: 'Inter', 'Noto Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
-            letter-spacing: 0.08em; text-transform: uppercase;
-            padding: 11px 10px; cursor: pointer; border: none; border-radius: 0;
-            background: transparent; color: #cbbfb6; transition: background 0.15s, color 0.15s;
-        }
-        .toggle button + button { border-left: 1px solid #5a463a; }
-        .toggle button:hover { background: rgba(240,130,58,0.10); color: #fff; }
-        .toggle button.active { background: var(--design); color: #fff; }
-        .toggle button:focus-visible { outline: 2px solid var(--design-2); outline-offset: -2px; }
 
-        /* Real world: stock card left, design card right */
+        .toggle { display: inline-grid; grid-template-columns: 1fr 1fr; margin-top: auto; background: #f0f0f0; border-radius: 999px; padding: 3px; align-self: flex-start; }
+        .toggle button { font-family: var(--sans); font-size: 0.82rem; font-weight: 500; padding: 6px 16px; cursor: pointer; border: none; border-radius: 999px;
+                         background: transparent; color: var(--secondary); transition: background 0.15s, color 0.15s, box-shadow 0.15s; white-space: nowrap; }
+        .toggle button:hover { color: var(--heading); }
+        .toggle button.active { background: #fff; color: var(--heading); box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+        .toggle button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+
+        .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--design); margin-right: 6px; vertical-align: 0; }
+
+        /* ---------- Real world ---------- */
+        h3.sub.rw-task { font-size: 1.45rem; margin-top: 64px; }
+        h3.sub.rw-task.first { margin-top: 0; }
+        h3.sub.ruled { margin-top: 64px; }
         .rw-grid { gap: 20px 24px; }
-        .rw-grid .demo-card::before { background: linear-gradient(90deg, var(--muted) 0%, var(--secondary) 50%, var(--muted) 100%); }
-        .rw-grid .demo-card.design::before { background: linear-gradient(90deg, var(--design) 0%, var(--design-2) 50%, var(--design) 100%); }
-        .rw-grid .demo-card { border-color: #2e2e34; }
-        .rw-grid .demo-card.design { border-color: #3a2e28; }
-        .rw-grid .demo-card:not(.design) .robot { color: var(--secondary); }
-        .rw-grid .demo-card p { margin-bottom: 0; }
-        .rw-grid .demo-card .toggle { margin-top: 12px; }
-        /* Real world: prompt -> deployed-controller sim -> printed part row */
-        .rw-pipe { margin-bottom: 24px; }
+        .rw-grid .demo-card .card-head { margin-bottom: 0; }
+        .rw-grid .demo-card.design h3 { color: var(--design-2); }
+        .rw-pipe { margin-bottom: 26px; }
         .rw-pipe.big { grid-template-columns: 1fr auto 1fr; align-items: center; }
         .rw-pipe.big > .sim { grid-column: 1 / -1; grid-row: 2; }
         .rw-pipe.big > .sim .vid-wrap { aspect-ratio: 32 / 9; }
         @media (max-width: 620px) { .rw-pipe.big { grid-template-columns: 1fr; } .rw-pipe.big > .sim { grid-row: auto; } .rw-pipe .pipe-arrow .arr { transform: rotate(90deg); } }
-        .rw-banner { background: var(--design); color: #fff; font-weight: 700; font-size: clamp(1.3rem, 2.5vw, 1.6rem);
-            padding: 6px 18px; border-radius: 8px; margin-bottom: 28px; text-align: left; display: block; width: fit-content; }
-        h3.sub.rw-task { font-size: 1.35rem; margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--border); }
-        h3.sub.ruled { margin-top: 52px; margin-bottom: 24px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-        h3.sub.rw-task.first { margin-top: 0; padding-top: 0; border-top: 0; }
-        .rw-pipe .pipe-arrow { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 4px; }
-        .rw-pipe .pipe-arrow .arr { font-size: 3.4rem; line-height: 1; color: var(--design); }
-        .rw-pipe .pipe-arrow .lab { font-family: 'Inter', 'Noto Sans', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; color: var(--design-2); font-size: 1rem; }
-        .rw-pipe .demo-card .pane-label { padding: 10px 16px 12px; }
-        .rw-pipe .demo-card .pane-label .step { margin-bottom: 0; }
-        .rw-deploy { font-family: 'Inter', 'Noto Sans', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--design-2); letter-spacing: 0.12em;
-            text-transform: uppercase; display: flex; align-items: center; gap: 14px; margin: 8px 0 18px; }
-        .rw-deploy::before, .rw-deploy::after { content: ""; flex: 1; height: 1px; background: #3a2e28; }
-        .rw-env { max-width: 360px; margin: 0 auto 20px; }
-        .rw-pipe .demo-card .pipe-prompt { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 20px 28px;
-            background: #141216; font-family: 'Noto Serif', Georgia, serif; font-style: italic; font-size: 1.15rem; line-height: 1.5; color: var(--heading); text-align: center; }
-        .rw-pipe .demo-card .pipe-prompt .q { color: var(--design-2); font-size: 1.6em; line-height: 0; vertical-align: -0.3em; }
+        .rw-pipe .pipe-arrow { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 6px; }
+        .rw-pipe .pipe-arrow .arr { font-size: 2.6rem; line-height: 1; color: #b9b9b9; }
+        .rw-pipe .pipe-arrow .lab { font-family: var(--sans); font-weight: 600; letter-spacing: 0.08em; color: var(--heading); font-size: 0.95rem; }
+        .rw-pipe .demo-card .pane-label { padding: 10px 16px 12px; border-top: 1px solid var(--border); }
+        .rw-pipe .demo-card .step { font-family: var(--sans); font-size: 0.74rem; font-weight: 500; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+        .rw-pipe .demo-card .pipe-prompt { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 24px 32px;
+            background: #fbfaf8; font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.55; color: var(--heading); text-align: center; }
+        .rw-pipe .demo-card .pipe-prompt .q { color: var(--design); font-size: 1.6em; line-height: 0; vertical-align: -0.3em; }
         .rw-pipe .demo-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; display: block; }
-        .rw-pipe .demo-card .step { font-family: 'Inter', 'Noto Sans', sans-serif; font-size: 0.7rem; font-weight: 600; color: var(--design-2); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
-        .rw-grid .trial { font-family: 'Inter', 'Noto Sans', sans-serif; font-size: 0.7rem; font-weight: 600; color: var(--secondary); letter-spacing: 0.08em; text-transform: uppercase; margin-left: 8px; vertical-align: 2px; }
-        .tip {
-            margin-top: 24px; padding: 14px 18px; background: rgba(123,157,232,0.07); border-left: 3px solid var(--accent);
-            border-radius: 3px; font-size: 0.85rem; color: var(--body); line-height: 1.6;
-        }
+        .rw-deploy { font-family: var(--sans); font-size: 0.82rem; font-weight: 500; color: var(--muted); letter-spacing: 0.12em;
+            text-transform: uppercase; display: flex; align-items: center; gap: 14px; margin: 12px 0 20px; }
+        .rw-deploy::before, .rw-deploy::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+        .rw-grid .trial { font-family: var(--sans); font-size: 0.74rem; font-weight: 500; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-left: 8px; vertical-align: 2px; }
 
-        footer { padding: 40px 24px; text-align: center; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
-        footer a { color: var(--muted); }
+        /* ---------- BibTeX + footer ---------- */
+        .bibtex { position: relative; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; overflow-x: auto;
+                  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.6; color: var(--heading); white-space: pre; }
+        .copy-btn { position: absolute; top: 10px; right: 10px; font-family: var(--sans); font-size: 0.8rem; border: 1px solid var(--border); background: #fafafa;
+                    border-radius: 6px; padding: 4px 10px; cursor: pointer; color: var(--secondary); }
+        .copy-btn:hover { color: var(--heading); }
+        footer { padding: 40px 24px 48px; text-align: center; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); }
+        footer a { color: var(--secondary); }
+
+        .hero-video video { filter: blur(2px) saturate(0.9); transform: scale(1.03); }
     </style>
 </head>
 <body>
 
-<header>
-    <div class="venue-tag">Anonymous Submission</div>
-    <h1>Language To Design (L2D): Towards Self Evolving Robots</h1>
-    <div class="authors-inline">Anonymous authors &middot; paper under double-blind review</div>
-    <div class="link-row">
-        <a href="#videos" class="link-pill primary">🎬 Task Videos</a>
-        <a href="#real-world" class="link-pill">🤖 Real World</a>
-        <a href="#transfer" class="link-pill">🔁 Transfer</a>
-        <span class="link-pill soon" aria-disabled="true">💻 Code Release <span class="soon-tag">(Coming Soon)</span></span>
-    </div>
-</header>
+<section class="hero" id="top">
+    <div class="hero-video"><video src="videos/hero_mosaic16.mp4?v=20261210b" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video></div>
+    <div class="hero-overlay"></div>
+    <nav class="hero-nav">
+        <a href="#videos"><i class="fa-solid fa-film"></i> Results</a>
+        <a href="#real-world"><i class="fa-solid fa-robot"></i> Real World</a>
+        <a href="#transfer"><i class="fa-solid fa-shuffle"></i> Transfer</a>
+        <span class="nav-code"><i class="fa-brands fa-github"></i> Code <small>(coming soon)</small></span>
+    </nav>
+    <div class="hero-body">
+        <h1>Language to Co-Design <span class="abbr">(L2D)</span></h1>
+        <div class="subtitle">Towards Self Evolving Robots</div>
+        <div class="authors">Anonymous Authors</div>
+        <div class="affil">Paper under double-blind review</div>
+        <div class="btn-row">
+            <a href="#videos" class="btn ghost"><i class="fa-solid fa-circle-play"></i> Results</a>
+            <span class="btn soon" aria-disabled="true"><i class="fa-brands fa-github"></i> Code (coming soon)</span>
+        </div>
 
-<div class="hero-wrap">
-    <img src="figures/teaser_v76.jpg?v=20261201" alt="Prompt, generation and deployment for four robots: a UR5e throwing a ball, a Go2 jumping a hurdle, a G1 humanoid shooting free throws and a Franka gripper moving a can between bins." loading="eager">
-    <div class="hero-caption">Prompt + stock robot &rarr; co-designed body, controller, and printable parts.</div>
-</div>
+    </div>
+    <div class="hero-foot"><a href="#teaser" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a></div>
+</section>
+
+<section class="teaser" id="teaser">
+    <div class="page-wide" style="max-width:1080px">
+        <img src="figures/teaser_v76.jpg?v=20261201" alt="L2D robot co-design from a language prompt: generation and deployment for four robots: a UR5e throwing a ball, a Go2 jumping a hurdle, a G1 humanoid shooting free throws and a Franka gripper moving a can between bins." loading="eager">
+        <p class="cap"><b>Prompt + stock robot &rarr; co-designed body, controller, and printable parts.</b></p>
+    </div>
+</section>
 
 <!-- Abstract -->
-<section style="margin-top:60px">
+<section class="band" id="abstract">
     <div class="page">
         <h2>Abstract</h2>
         <div class="abstract-text">
-            <p>Designing a robot requires expertise in both complex mechanics and control, and relies on slow cycles of guessing, prototyping, and testing to find where design and behavior align. This raises a fundamental question: can robot design be made as simple as describing what we want a robot to do? We present Language to Design (L2D), a training-free co-design framework that turns a prompt and a starting robot into an optimized design and controller, along with manufacturable parts. L2D introduces 1) prompt-to-design proposals grounded in measured physics, where language decides what to change and simulation decides how much; 2) a general co-design space across arms, grippers, hands, quadrupeds, and humanoids, spanning kinematics, motors, added joints, and continuous contact shapes; and 3) a training-free path from prompt to fabrication, in which added parts are optimized under simulated loads, 3D printed, and deployed on hardware. We demonstrate L2D on 15 tasks across five robot families, with two tasks on real hardware.</p>
+            <p>Designing a robot requires expertise in both complex mechanics and control, and relies on slow cycles of guessing, prototyping, and testing to find where design and behavior align. This raises a fundamental question: can robot design be made as simple as describing what we want a robot to do? We present Language to Co-Design (L2D), a training-free co-design framework that turns a prompt and a starting robot into an optimized design and controller, along with manufacturable parts. L2D introduces 1) prompt-to-design proposals grounded in numerical physical and statistical feedback measured in simulation, where language decides what to change and the measurements decide how much and which designs to keep; 2) a general co-design space across arms, grippers, hands, quadrupeds, and humanoids, spanning kinematics, motors, added joints, and continuous contact shapes; and 3) a training-free path from prompt to fabrication, in which added parts are optimized under simulated loads, 3D printed, and deployed on hardware. We demonstrate L2D on 15 tasks across five robot families, with two tasks on real hardware.</p>
         </div>
     </div>
 </section>
@@ -232,8 +224,8 @@
 <!-- Videos -->
 <section id="videos">
     <div class="page-wide">
-        <h2>Co-Designed Robots In Action</h2>
-        <p class="method-text"><span style="color:#e8762b;font-weight:600">Orange</span> marks parts L2D changed.</p>
+        <h2>Co-Design Simulation Results</h2>
+        <p class="lede"><span class="legend-dot"></span>Orange marks parts L2D changed. Use the switch under each clip to compare with the stock robot.</p>
 
         <div class="demo-grid main">
             <div class="demo-card">
@@ -245,7 +237,7 @@
                 </div>
             </div>
             <div class="demo-card">
-                <div class="vid-wrap"><video data-a="videos/toss_or2.mp4?v=20261030c" data-b="videos/toss_or2_vs.mp4?v=20261113s" src="videos/toss_or2.mp4?v=20261030c" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap"><video data-a="videos/toss_or2.mp4?v=20261030c" data-b="videos/toss_or2_vs.mp4?v=20261208t" src="videos/toss_or2.mp4?v=20261030c" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
                     <div class="card-head"><h3>Toss</h3><div class="robot">UR5e + ROBOTIQ 2F-85 &middot; ARM</div></div>
                     <div class="prompt">Prompt: &ldquo;Throw the ball as far as you can.&rdquo;</div>
@@ -366,7 +358,7 @@
                 </div>
             </div>
             <div class="demo-card">
-                <div class="vid-wrap"><video data-a="videos/handover.mp4?v=20261107a" data-b="videos/handover_vs.mp4?v=20261113s" src="videos/handover.mp4?v=20261107a" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap"><video data-a="videos/handover.mp4?v=20261208h" data-b="videos/handover_vs.mp4?v=20261208h" src="videos/handover.mp4?v=20261208h" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
                     <div class="card-head"><h3>Handover<sup class="star">&dagger;</sup></h3><div class="robot">TWO ALOHA ARMS &middot; BIMANUAL ARM</div></div>
                     <div class="prompt">Prompt: &ldquo;Hand the cube from one arm to the other as quickly as possible, and hold it steady at the goal.&rdquo;</div>
@@ -379,11 +371,10 @@
         <h3 class="sub ruled">Hurdle With Real Motor Limits and FEA</h3>
         <div class="demo-grid">
             <div class="demo-card" style="grid-column: 1 / -1;">
-                <div class="vid-wrap"><video src="videos/hurdle_feet35_sbs.mp4?v=20261102c" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap" style="aspect-ratio: 12 / 5;"><video src="videos/hurdle_feet35_sbs.mp4?v=20261102c" autoplay loop muted playsinline preload="metadata"></video></div>
                 <div class="card-body">
                     <div class="card-head"><h3>Stock Go2 Vs. FEA Co-Design</h3><div class="robot">UNITREE GO2 &middot; REAL MOTOR LIMITS</div></div>
                     <div class="prompt">Prompt: &ldquo;Hurdle over the 0.35&thinsp;m wall in front of you: get over it and past it, using additive parts only.&rdquo;</div>
-                    <div class="prompt" style="font-style: normal;">Printed feet lightened with FEA topology optimization.</div>
                 </div>
             </div>
         </div>
@@ -394,11 +385,12 @@
 
 
 <!-- Real World -->
-<section id="real-world">
+<section id="real-world" class="band">
     <div class="page-wide">
-        <h2 class="rw-banner">Real World Results</h2>
+        <h2>Real World Results</h2>
+        <p class="lede" style="text-align:center">Controllers and printed parts from simulation, deployed on hardware.</p>
 
-        <h3 class="sub rw-task first">Micro Pick and Place</h3>
+        <h3 class="sub rw-task first">&#129470; Micro Pick and Place</h3>
         <div class="demo-grid rw-grid rw-pipe big">
             <div class="demo-card design">
                 <div class="pipe-prompt"><span><span class="q">&ldquo;</span>Scoop the small candies out of the first bin and move them into the second, as many as possible.<span class="q">&rdquo;</span></span></div>
@@ -410,7 +402,7 @@
                 <div class="pane-label"><div class="step">L2D Co-Design</div></div>
             </div>
             <div class="demo-card design sim">
-                <div class="vid-wrap"><video src="videos/real/yam_sim_vs.mp4?v=20261202m" autoplay loop muted playsinline preload="metadata"></video></div>
+                <div class="vid-wrap"><video src="videos/real/yam_sim_vs.mp4?v=20261209d" autoplay loop muted playsinline preload="metadata"></video></div>
             </div>
         </div>
         <div class="rw-deploy">Real World Deployment</div>
@@ -513,8 +505,8 @@
 <!-- Transfer -->
 <section id="transfer">
     <div class="page-wide">
-        <h2 class="rw-banner">Transfer Between Tasks</h2>
-        <p class="method-text" style="max-width:900px">Designs from one task seed the search on a related task.</p>
+        <h2>Transfer Between Tasks</h2>
+        <p class="lede">Designs from one task seed the search on a related task.</p>
         <div class="demo-grid two">
             <div class="demo-card">
                 <div class="vid-wrap"><video data-a="videos/longjump_lib_long.mp4?v=20261029L" data-b="videos/longjump_lib_long_vs.mp4?v=20261113s" src="videos/longjump_lib_long.mp4?v=20261029L" autoplay loop muted playsinline preload="metadata"></video></div>
@@ -545,11 +537,21 @@
                 </div>
             </div>
         </div>
-        
-        </div>
     </div>
 </section>
 
+<footer>
+    Website template adapted from <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a> (CC BY-SA 4.0).
+</footer>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+        var t = b.parentNode.textContent.replace(/^Copy/, '');
+        navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
+    });
+});
+</script>
 
 <script>
 document.querySelectorAll('.demo-card').forEach(function (card) {
